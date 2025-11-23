@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වානූකේ ගැලරිය</title>
+    
+    <style>
+        #gallery { 
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login">
+        <h2>මුරපදය ඇතුල් කරන්න</h2>
+        <input type="password" id="passwordInput">
+        <button onclick="checkPassword()">ඇතුල් වන්න</button>
+        <p id="message"></p>
+    </div>
+
+    <div id="gallery">
+        <h1>මගේ පුද්ගලික ඡායාරූප</h1>
+        <img src="photo1.jpg" width="300" alt="Photo 1">
+        <img src="photo2.jpg" width="300" alt="Photo 2">
+    </div>
+
+    <script>
+        // ***ඔබේ රහස් මුරපදය මෙතැනින් වෙනස් කරන්න***
+        const CORRECT_PASSWORD = "MySecretPassword2004###"; 
+
+        function checkPassword() {
+            // 1. පරිශීලකයා ඇතුළු කළ වටිනාකම (.value) ලබාගැනීම
+            const input = document.getElementById("passwordInput").value; 
+            
+            // 2. DOM මූලද්‍රව්‍ය ලබාගැනීම
+            const loginDiv = document.getElementById("login");
+            const galleryDiv = document.getElementById("gallery");
+            const message = document.getElementById("message");
+
+            // 3. මුරපදය පරීක්ෂා කිරීමේ කොන්දේසිය
+            if (input === CORRECT_PASSWORD) {
+                // මුරපදය නිවැරදි නම්: login එක සඟවා gallery එක පෙන්වන්න
+                loginDiv.style.display = 'none'; 
+                galleryDiv.style.display = 'block'; 
+                message.innerText = ""; // error පණිවිඩය ඉවත් කරයි
+            } else {
+                // මුරපදය වැරදි නම්: error පණිවිඩය පෙන්වන්න
+                message.innerText = "වැරදි මුරපදයක්. නැවත උත්සාහ කරන්න.";
+            }
+        }
+    </script>
+</body>
+</html>
